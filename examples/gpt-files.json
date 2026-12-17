@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "id": "gpt-files",
+  "name": "GPT · ส่งไฟล์ CSV → JSON",
+  "overall_instruction": "ทดสอบส่งต่อยอดขายจำลองของร้านตามโจทย์ ไม่ค้นเว็บ ใช้เฉพาะไฟล์จาก workflow เมื่อได้รับไฟล์",
+  "tasks": [
+    {
+      "id": "sales",
+      "name": "สร้างยอดขายจำลอง",
+      "provider": "codex",
+      "model": null,
+      "prompt": "สร้างข้อมูลยอดขายจำลอง 3 วันตามประเภทร้านในโจทย์ เป็น CSV หัวตาราง batch,day,amount สร้างรหัส batch ใหม่ 8 ตัวด้วยอักษร A-Z ผสมเลข ใช้รหัสเดียวกันทุกแถว day เป็น 1 ถึง 3 และ amount เป็นจำนวนเต็มต่างกัน 3 ค่าระหว่าง 100 ถึง 900",
+      "io": {
+        "source": "none",
+        "format": "csv",
+        "names": [
+          "sales.csv"
+        ],
+        "required": true
+      }
+    },
+    {
+      "id": "summary",
+      "name": "อ่านไฟล์และรวมยอด",
+      "provider": "codex",
+      "model": null,
+      "prompt": "อ่านไฟล์ sales.csv ด้วย read_artifact แล้วส่ง JSON ที่มี batch ตรงกับในไฟล์, rows จำนวนแถวข้อมูล, total ผลรวม amount, best_day หมายเลขวันที่ยอดสูงสุด และ insight สรุปสั้น ๆ เป็นภาษาไทย ตัวเลขทุกตัวใช้ชนิด integer หากอ่านไฟล์ไม่ได้ห้ามเดา",
+      "io": {
+        "source": "previous",
+        "mode": "files",
+        "format": "json",
+        "names": [
+          "summary.json"
+        ],
+        "required": true
+      }
+    }
+  ]
+}
